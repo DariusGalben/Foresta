@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1180 324" width="1180" height="324" role="img" aria-labelledby="titlu descriere">
+  <title id="titlu">De la hartă la relieful 3D</title>
+  <desc id="descriere">Schemă ilustrativă. Punctul portocaliu este în afara ariei protejate verzi.
+    La apropiere se vede că o parte din parcelă, marcată prin hașuri, intră în arie.
+    În dreapta, același reper este așezat pe un model de relief.</desc>
+  <defs>
+    <clipPath id="card"><rect width="380" height="324" rx="18"/></clipPath>
+    <clipPath id="harta"><rect width="380" height="256"/></clipPath>
+    <linearGradient id="hartie" x2="0.8" y2="1">
+      <stop stop-color="#f8f6e8"/><stop offset="1" stop-color="#e4ebdb"/>
+    </linearGradient>
+    <linearGradient id="cer" x2=".2" y2="1">
+      <stop stop-color="#d8e6d9"/><stop offset="1" stop-color="#f5f4e3"/>
+    </linearGradient>
+    <linearGradient id="versant" x2="0" y2="1">
+      <stop stop-color="#abc47d"/><stop offset=".62" stop-color="#72a274"/><stop offset="1" stop-color="#397a5a"/>
+    </linearGradient>
+    <pattern id="hasura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="6" height="6" fill="#ffda82"/><path d="M1 0V6" stroke="#925019" stroke-width="1.8"/>
+    </pattern>
+    <path id="arie" d="M-5-5H113L155 22 144 54 148 83 165 114 157 139 168 160 132 189 121 223 73 265H-5Z"/>
+    <clipPath id="protectie"><use xlink:href="#arie"/></clipPath>
+    <path id="parcela" d="M143 111L184 94 225 112 231 130 208 151 176 158 142 137Z"/>
+    <path id="rau" d="M279-9C267 16 283 47 257 67S236 94 245 116 234 168 198 180 202 209 215 214 236 241 217 266"/>
+    <path id="drum" d="M-5 212C23 208 55 189 77 165S107 123 149 103 186 74 226 80 255 106 284 99 330 58 391 79"/>
+    <path id="curba" d="M-15 33C30 9 44 14 82 35S129 55 155 43 198 17 224 31 246 77 294 83 347 55 395 63"/>
+    <g id="curbe" fill="none" stroke="#708f77" stroke-width="1" opacity=".29">
+      <use xlink:href="#curba" y="-62"/><use xlink:href="#curba" y="-45"/>
+      <use xlink:href="#curba" y="-27"/><use xlink:href="#curba" y="-10"/>
+      <use xlink:href="#curba" y="9"/><use xlink:href="#curba" y="28"/>
+      <use xlink:href="#curba" y="43"/><use xlink:href="#curba" y="57"/>
+      <use xlink:href="#curba" y="71"/><use xlink:href="#curba" y="83"/>
+      <use xlink:href="#curba" y="94"/><use xlink:href="#curba" y="107"/>
+      <use xlink:href="#curba" y="122"/><use xlink:href="#curba" y="138"/>
+      <use xlink:href="#curba" y="156"/><use xlink:href="#curba" y="177"/>
+      <use xlink:href="#curba" y="201"/><use xlink:href="#curba" y="225"/>
+      <use xlink:href="#curba" y="249"/>
+    </g>
+    <g id="plan">
+      <rect width="380" height="256" fill="url(#hartie)"/>
+      <path d="M-9 68L12 87 69 104 112 93 161 130 203 147 220 166 171 189 149 231 83 261H-9Z
+               M138 0L191 28 246 18 261 0ZM380 88L333 110 326 166 346 197 285 218 293 256H380Z" fill="#d0dfc7"/>
+      <use xlink:href="#curbe"/>
+      <use xlink:href="#arie" fill="#68ae89" fill-opacity=".64" stroke="#34755b" stroke-width="1.8"/>
+      <use xlink:href="#rau" fill="none" stroke="#88bdbe" stroke-width="5"/>
+      <use xlink:href="#rau" fill="none" stroke="#c1e3df" stroke-width="2.5"/>
+      <use xlink:href="#drum" fill="none" stroke="#b3b897" stroke-width="6"/>
+      <use xlink:href="#drum" fill="none" stroke="#fffdf3" stroke-width="4"/>
+      <path d="M64-5L78 25 65 54 103 72 106 125M390 225L307 183 283 145 284 99 317 51 318-6M171 266L150 207 115 189 96 143"
+            stroke="#75866c" stroke-dasharray="4 4" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="reper" fill="#ee9e24">
+      <circle r="23" fill-opacity=".22" stroke="#c47d0c" stroke-width="1.5"/>
+      <circle r="11" stroke="#fffdf2" stroke-width="4"/>
+    </g>
+    <g id="brad">
+      <ellipse cx="4" cy="-1" rx="10" ry="3" fill="#24573e" opacity=".3"/>
+      <path d="M-1.6 0V-11H1.6V0Z" fill="#825d3e"/>
+      <path d="M0-36L-7-19H-4L-10-6 0-3 10-6 4-19H7Z" fill="#18543e"/>
+      <path d="M0-36L-7-19H-4L-10-6 0-3Z" fill="#2f7850"/>
+    </g>
+    <g id="padure">
+      <use xlink:href="#brad" transform="translate(-13 -6) scale(.73)"/>
+      <use xlink:href="#brad" transform="translate(9 -6) scale(.9)"/>
+      <use xlink:href="#brad" transform="translate(22 3) scale(.63)"/>
+      <use xlink:href="#brad" transform="translate(-4 5) scale(1.05)"/>
+    </g>
+    <g id="pas">
+      <circle r="23" fill="#123d32" stroke="#faf9ef" stroke-width="4"/>
+      <path d="M-8 0H8M1-7L8 0 1 7" fill="none" stroke="#fff8d7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="380" height="324" fill="#10382f"/>
+    <g clip-path="url(#harta)">
+      <use xlink:href="#plan"/>
+      <g stroke="#fffef2" stroke-width="2.5" fill="#de931d">
+        <circle cx="57" cy="69" r="6"/><circle cx="40" cy="86" r="5"/>
+        <circle cx="102" cy="154" r="7"/><circle cx="55" cy="214" r="6"/>
+        <circle cx="87" cy="193" r="5"/><circle cx="119" cy="51" r="5"/>
+        <circle cx="25" cy="115" r="4"/>
+        <g fill="#87958a">
+          <circle cx="311" cy="68" r="5"/><circle cx="315" cy="135" r="6"/>
+          <circle cx="335" cy="174" r="5"/><circle cx="263" cy="214" r="6"/>
+          <circle cx="230" cy="34" r="5"/><circle cx="166" cy="216" r="5"/>
+        </g>
+      </g>
+      <path d="M137 101V85H153M227 85H243V101M137 155V171H153M227 171H243V155"
+            fill="none" stroke="#143e34" stroke-width="3.5" stroke-linecap="round"/>
+      <use xlink:href="#reper" x="190" y="128"/>
+    </g>
+  </g>
+
+  <g transform="translate(400)" clip-path="url(#card)">
+    <rect width="380" height="324" fill="#10382f"/>
+    <g clip-path="url(#harta)">
+      <g transform="translate(190 128) scale(2.62) translate(-190 -128)">
+        <use xlink:href="#plan"/>
+        <use xlink:href="#parcela" fill="#ffca65" fill-opacity=".48"/>
+        <g clip-path="url(#protectie)">
+          <use xlink:href="#parcela" fill="url(#hasura)"/>
+        </g>
+        <use xlink:href="#parcela" fill="none" stroke="#193d32" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>
+      <circle cx="190" cy="128" r="10" fill="#ee9e24" stroke="#fffdf2" stroke-width="4"/>
+    </g>
+  </g>
+
+  <g transform="translate(800)" clip-path="url(#card)">
+    <rect width="380" height="324" fill="#10382f"/>
+    <g clip-path="url(#harta)">
+      <rect width="380" height="256" fill="url(#cer)"/>
+      <use xlink:href="#curbe" opacity=".46"/>
+      <path d="M22 179L188 112 362 170 187 243Z" fill="#486948" opacity=".16"/>
+      <path d="M30 133L188 188V234L30 174Z" fill="#865c3a"/>
+      <path d="M188 188L350 125V169L188 234Z" fill="#a87b4d"/>
+      <path d="M30 143L188 203 350 138V150L188 212 30 151Z" fill="#d9af72"/>
+      <path d="M30 161L188 220 350 157" stroke="#e1bf8a" stroke-width="3" fill="none"/>
+      <path d="M30 134L81 98 105 93 166 32 200 65 217 61 253 78 277 53 315 95 350 126 188 193Z" fill="url(#versant)"/>
+      <path d="M30 134L81 98 105 93 166 32 141 88 122 95 99 136 76 151Z" fill="#477e60"/>
+      <path d="M166 32L200 65 217 61 253 78 231 96 188 85 169 66 138 97 141 88Z" fill="#c0cb8e"/>
+      <path d="M166 32L200 65 189 61 178 63 166 52 146 61 153 46Z" fill="#e1dfbd"/>
+      <path d="M166 32L146 61 131 68Z" fill="#a0b09a"/>
+      <path d="M277 53L315 95 350 126 313 133 288 112 269 113 235 123Z" fill="#b9c982"/>
+      <path d="M277 53L235 123 176 163 199 123 224 105Z" fill="#4a835d"/>
+      <path d="M30 135L66 119 117 143 139 141 188 166 226 169 271 142 299 145 350 126 188 193Z" fill="#377b53"/>
+      <path d="M47 135C68 111 107 125 147 107S192 104 222 112 287 91 299 93M68 145C111 143 124 120 163 120S217 150 262 121 294 112 324 122"
+            fill="none" stroke="#e7edb9" stroke-width="1.6" opacity=".5"/>
+      <path d="M86 155C113 140 118 160 154 151S180 129 214 135 246 147 263 134 286 111 313 113"
+            fill="none" stroke="#f8e2a2" stroke-width="5" stroke-linecap="round"/>
+      <use xlink:href="#padure" transform="translate(86 118) scale(.9)"/>
+      <use xlink:href="#padure" transform="translate(120 113) scale(.69)"/>
+      <use xlink:href="#padure" transform="translate(66 139) scale(.65)"/>
+      <use xlink:href="#padure" transform="translate(109 139) scale(.93)"/>
+      <use xlink:href="#padure" transform="translate(142 131) scale(.59)"/>
+      <use xlink:href="#padure" transform="translate(271 107) scale(.72)"/>
+      <use xlink:href="#padure" transform="translate(258 124) scale(.83)"/>
+      <use xlink:href="#padure" transform="translate(298 138) scale(.94)"/>
+      <use xlink:href="#padure" transform="translate(271 151) scale(.57)"/>
+      <use xlink:href="#padure" transform="translate(214 171) scale(.85)"/>
+      <use xlink:href="#padure" transform="translate(173 175) scale(.71)"/>
+      <ellipse cx="192" cy="126" rx="31" ry="13" fill="#ffd367" fill-opacity=".5" stroke="#fff2c6" stroke-width="2.5"/>
+      <path d="M192 125V83" stroke="#fffdf4" stroke-width="4" stroke-linecap="round"/>
+      <use xlink:href="#reper" x="192" y="75"/>
+    </g>
+  </g>
+  <use xlink:href="#pas" x="390" y="128"/><use xlink:href="#pas" x="790" y="128"/>
+  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#fffdf3" font-weight="bold">
+    <text x="190" y="301">Hartă</text>
+    <text x="590" y="301">Contur APV</text>
+    <text x="990" y="301">Relief 3D</text>
+  </g>
+</svg>

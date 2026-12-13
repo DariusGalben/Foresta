@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sector 3D · Foresta</title>
+    <script src="./scripts/tema.js"></script>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.20.0/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/sector.css" />
+    <script type="module" src="./scripts/sector.js"></script>
+  </head>
+  <body class="sector-page" data-mode="tara">
+    <a class="skip-link" href="#comenzi">Sari la comenzi</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu">
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__text">Meniu</span>
+      </button>
+      <nav class="nav" aria-label="Navigare principală">
+        <ul class="nav-list nav-list--stanga">
+          <li><a href="./index.html" data-i="0">Despre</a></li>
+          <li><a href="./harta.html" data-i="1">Hartă</a></li>
+          <li><a href="./sector.html" data-i="2" aria-current="page">Sector 3D</a></li>
+        </ul>
+        <a class="brand" href="./index.html" aria-label="Foresta, pagina principală">
+          <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8 17 8.6h-2.6l4.1 5.6h-2.9L19.8 20H13.2v2.4h-2.4V20H4.2l4.2-5.8H5.5l4.1-5.6H7z"/></svg>
+          <span>Foresta</span>
+        </a>
+        <ul class="nav-list nav-list--dreapta">
+          <li><a href="./arii.html" data-i="3">Arii protejate</a></li>
+          <li><a href="./semnale.html" data-i="4">Semnale</a></li>
+          <li><a href="./statistici.html" data-i="5">Statistici</a></li>
+        </ul>
+        <span class="nav-pill" aria-hidden="true"></span>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Temă închisă" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </header>
+
+    <main class="sector-app">
+      <h1 class="visually-hidden">Presiunea asupra pădurii, de la județ la sectorul afectat, în 3D</h1>
+      <div id="map" class="map" role="region" aria-label="Hartă 3D a presiunii asupra pădurii"></div>
+      <div class="map-state" id="map-state"></div>
+
+      <div class="float-label float-label--depot" id="label-depot" aria-hidden="true">
+        <span class="float-label__value" id="depot-value">0 m³</span>
+        <span class="float-label__caption">lemn ajuns în depozit</span>
+      </div>
+      <div class="float-label float-label--truck" id="label-truck" aria-hidden="true">Camion cu lemn</div>
+      <button class="za-marker float-label bloc-za" id="bloc-za" type="button" aria-label="Zonă afectată. Intră în sector">
+        <span class="za-marker__pulse" aria-hidden="true"></span><span class="za-marker__dot">ZA</span>
+      </button>
+
+      <section class="card card--intro" id="comenzi" aria-labelledby="intro-title">
+        <h2 id="intro-title">Presiunea asupra pădurii, pe județe</h2>
+        <p>Alege un județ ca să vezi zonele afectate, camioanele și depozitele lui.</p>
+        <ul class="key key--levels">
+          <li><i class="dot dot--ridicat" aria-hidden="true"></i>Presiune mare</li>
+          <li><i class="dot dot--mediu" aria-hidden="true"></i>Presiune medie</li>
+          <li><i class="dot dot--scazut" aria-hidden="true"></i>Presiune mică</li>
+        </ul>
+        <ol class="ranking" id="ranking" aria-label="Județele cu presiunea cea mai mare"></ol>
+        <details class="formula">
+          <summary>Cum se calculează</summary>
+          <p>Scorul combină trei procente: lemnul tăiat în zone protejate (60%), lemnul scos la vânzare din zone protejate (25%) și camioanele care trec prin zone protejate (15%). Nu spune dacă o tăiere e legală.</p>
+        </details>
+      </section>
+
+      <section class="card card--judet" id="judet-panel" aria-labelledby="judet-title" hidden>
+        <div class="card__head">
+          <h2 id="judet-title">Județ</h2>
+          <button class="btn btn--quiet btn--small" type="button" id="judet-leave">Toată țara</button>
+        </div>
+        <p class="score" id="judet-score"></p>
+        <dl class="metrics" id="judet-metrics"></dl>
+        <h3 class="card__sub">Zone afectate</h3>
+        <ul class="zone-list" id="zone-list"></ul>
+        <ul class="key">
+          <li><i class="key__road" aria-hidden="true"></i>Trasee GPS ale camioanelor</li>
+          <li><i class="dot dot--truck" aria-hidden="true"></i>Camion</li>
+          <li><i class="key__depot" aria-hidden="true"></i>Depozit</li>
+        </ul>
+      </section>
+
+      <section class="card card--bloc" id="bloc-panel" aria-labelledby="bloc-title" hidden>
+        <h2 id="bloc-title">Zona afectată</h2>
+        <p id="bloc-text">Relief real, cu culori după altitudine, pe 12 × 12 km. Apasă pe marcaj ca să intri în sector.</p>
+        <dl class="metrics">
+          <div><dt>Lemn marcat în zonă</dt><dd id="bloc-volum">…</dd></div>
+          <div><dt>Altitudine în bloc</dt><dd id="bloc-altitudine">…</dd></div>
+          <div><dt>Trasee GPS prin bloc</dt><dd id="bloc-trasee">…</dd></div>
+        </dl>
+        <div class="card__row">
+          <button class="btn" type="button" id="bloc-enter">Intră în sector</button>
+          <button class="btn btn--quiet" type="button" id="bloc-leave">Înapoi la județ</button>
+        </div>
+      </section>
+
+      <section class="card card--sector" id="sector-panel" aria-labelledby="sector-title" hidden>
+        <div class="card__head">
+          <h2 id="sector-title">Sectorul</h2>
+          <button class="btn btn--quiet btn--small" type="button" id="leave-sector">Înapoi</button>
+        </div>
+        <p class="card__note">Simulare: arată cum pleacă lemnul din zona afectată spre depozite. Fiecare zonă are alt peisaj, alte drumuri și alte depozite. Volumul marcat e cel real.</p>
+        <dl class="metrics" aria-live="polite">
+          <div><dt>Lemn marcat în zonă (real)</dt><dd id="m-real">…</dd></div>
+          <div><dt>Echivalent în camioane</dt><dd id="m-camioane">…</dd></div>
+          <div><dt>Arbori tăiați (simulare)</dt><dd id="m-trees">0</dd></div>
+          <div><dt>Lemn ajuns în depozit (simulare)</dt><dd id="m-volume">0 m³</dd></div>
+        </dl>
+        <ul class="camioane-lista" id="sector-camioane" aria-label="Camioanele din simulare"></ul>
+        <p class="card__note" id="sector-depozite-nota"></p>
+        <div class="views" role="group" aria-label="Vedere">
+          <button type="button" data-view="ansamblu" aria-pressed="true">Tot sectorul</button>
+          <button type="button" data-view="camion" aria-pressed="false">Primul camion</button>
+          <button type="button" data-view="depozit" aria-pressed="false">Depozitul 1</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

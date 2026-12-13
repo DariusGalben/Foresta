@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foresta · Tăierile din 2026 și zonele protejate</title>
+    <meta name="description" content="Unde se taie pădure în 2026 în România și ce zone protejate ating tăierile, din datele SUMAL și ale Ministerului Mediului." />
+    <script src="./scripts/tema.js"></script>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/home.css" />
+    <script type="module" src="./scripts/home.js"></script>
+    <script type="module" src="./scripts/hero.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu">
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__text">Meniu</span>
+      </button>
+      <nav class="nav" aria-label="Navigare principală">
+        <ul class="nav-list nav-list--stanga">
+          <li><a href="./index.html" data-i="0" aria-current="page">Despre</a></li>
+          <li><a href="./harta.html" data-i="1">Hartă</a></li>
+          <li><a href="./sector.html" data-i="2">Sector 3D</a></li>
+        </ul>
+        <a class="brand" href="./index.html" aria-label="Foresta, pagina principală">
+          <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8 17 8.6h-2.6l4.1 5.6h-2.9L19.8 20H13.2v2.4h-2.4V20H4.2l4.2-5.8H5.5l4.1-5.6H7z"/></svg>
+          <span>Foresta</span>
+        </a>
+        <ul class="nav-list nav-list--dreapta">
+          <li><a href="./arii.html" data-i="3">Arii protejate</a></li>
+          <li><a href="./semnale.html" data-i="4">Semnale</a></li>
+          <li><a href="./statistici.html" data-i="5">Statistici</a></li>
+        </ul>
+        <span class="nav-pill" aria-hidden="true"></span>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Temă închisă" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </header>
+
+    <main id="continut" class="home">
+      <section class="deschidere" aria-labelledby="titlu">
+        <img class="deschidere__poza" src="https://images.unsplash.com/photo-1661267806268-aef18605842e?auto=format&amp;fit=crop&amp;w=2000&amp;q=75" alt="" fetchpriority="high" />
+        <div class="deschidere__continut">
+          <svg class="deschidere__logo" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 1.8 17 8.6h-2.6l4.1 5.6h-2.9L19.8 20H13.2v2.4h-2.4V20H4.2l4.2-5.8H5.5l4.1-5.6H7z"/></svg>
+          <h1 id="titlu" class="deschidere__nume">
+            <span class="visually-hidden">Foresta</span>
+            <svg viewBox="0 0 1000 320" aria-hidden="true">
+              <defs>
+                <linearGradient id="scris-margine" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#fff" />
+                  <stop offset="0.9" stop-color="#fff" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <mask id="scris-masca" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="320">
+                  <rect class="scris-cerneala" x="-120" y="0" width="1120" height="320" fill="url(#scris-margine)" />
+                </mask>
+              </defs>
+              <text x="500" y="235" text-anchor="middle" mask="url(#scris-masca)">Foresta</text>
+            </svg>
+          </h1>
+          <p class="deschidere__titlu">Unde se taie pădurea în 2026</p>
+          <p class="deschidere__text">Fiecare tăiere planificată, lângă parcurile naționale, siturile Natura 2000 și pădurile virgine.</p>
+          <a class="deschidere__jos" href="#despre" aria-label="Mergi la conținut">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </a>
+        </div>
+      </section>
+
+      <div class="page">
+      <section class="intro" id="despre" aria-labelledby="despre-titlu">
+        <div class="intro__text">
+          <h2 id="despre-titlu" class="intro__titlu">Ce se taie în zona ta</h2>
+          <p class="intro__lead">
+            Înainte de orice tăiere, pădurarii marchează arborii într-un act numit APV.
+            Foresta pune aceste acte pe hartă, lângă parcuri naționale, situri Natura 2000
+            și păduri virgine, ca oricine să vadă ce se taie în zona lui.
+          </p>
+          <div class="intro__actions">
+            <a class="btn" href="./harta.html">Deschide harta</a>
+            <a class="btn btn--quiet" href="./sector.html">Vezi presiunea în 3D</a>
+          </div>
+        </div>
+        <figure class="hero">
+          <a class="hero__link" id="hero-link" href="./sector.html?nivel=bloc&amp;lon=24.9&amp;lat=45.38&amp;judet=Arge%C8%99" aria-label="Deschide în 3D porțiunea din Munții Făgăraș">
+            <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+          </a>
+          <figcaption>Munții Făgăraș, 12 × 12 km, relief real. Cercul roșu: tăieri într-un sit Natura 2000.</figcaption>
+        </figure>
+      </section>
+
+      <section class="facts" aria-label="Cifre naționale" id="facts" aria-live="polite">
+        <div class="fact"><span class="fact__value">…</span><span class="fact__label">APV-uri în 2026</span></div>
+        <div class="fact"><span class="fact__value">…</span><span class="fact__label">lemn de tăiat</span></div>
+        <div class="fact"><span class="fact__value">…</span><span class="fact__label">din lemnul localizat vine din zone protejate</span></div>
+      </section>
+
+      <section class="section" aria-labelledby="cum">
+        <h2 id="cum">Ce găsești aici</h2>
+        <ol class="steps">
+          <li>
+            <h3>Tăierea planificată</h3>
+            <p>Unde se taie, cât lemn, ce specii și ce zone protejate atinge fiecare APV.</p>
+          </li>
+          <li>
+            <h3>Vânzarea</h3>
+            <p>Partizile scoase la licitație de Romsilva în aceeași zonă.</p>
+          </li>
+          <li>
+            <h3>Transportul</h3>
+            <p>Pe unde circulă camioanele cu lemn, dintr-un eșantion de trasee GPS.</p>
+          </li>
+        </ol>
+        <p class="muted">
+          Cele trei surse nu se leagă document cu document. Le arătăm împreună după loc,
+          nu urmărim același lemn de la pădure la depozit.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="verificare">
+        <h2 id="verificare">Ce putem verifica</h2>
+        <p>
+          Doar APV-urile din pădurile statului au conturul exact al locului de tăiere.
+          Pentru restul știm doar ocolul silvic, deci nu putem spune ce zone protejate ating.
+        </p>
+        <div class="coverage" id="coverage" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="surse">
+        <h2 id="surse">De unde vin datele</h2>
+        <dl class="sources">
+          <div>
+            <dt>Tăierile</dt>
+            <dd>SUMAL, sistemul Ministerului Mediului care urmărește lemnul. APV-urile cu an de exploatare 2026, pseudonimizate.</dd>
+          </div>
+          <div>
+            <dt>Zonele protejate</dt>
+            <dd>Natura 2000, zonarea parcurilor, arii protejate și situri UNESCO (mmediu.ro); păduri virgine (gis.mmap.ro).</dd>
+          </div>
+          <div>
+            <dt>Regulile</dt>
+            <dd>Regulile afișate pentru fiecare zonă sunt orientative și nu au valoare juridică.</dd>
+          </div>
+        </dl>
+      </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Foresta, ZebraHack 4.0, ACS UPB, 12 decembrie 2026.</p>
+      <p>Date: ZebraHack Data API (SUMAL, Ministerul Mediului, Romsilva).</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Semnale · Foresta</title>
+    <script src="./scripts/tema.js"></script>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/home.css" />
+    <link rel="stylesheet" href="./styles/date.css" />
+    <script type="module" src="./scripts/semnale.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu">
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__text">Meniu</span>
+      </button>
+      <nav class="nav" aria-label="Navigare principală">
+        <ul class="nav-list nav-list--stanga">
+          <li><a href="./index.html" data-i="0">Despre</a></li>
+          <li><a href="./harta.html" data-i="1">Hartă</a></li>
+          <li><a href="./sector.html" data-i="2">Sector 3D</a></li>
+        </ul>
+        <a class="brand" href="./index.html" aria-label="Foresta, pagina principală">
+          <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8 17 8.6h-2.6l4.1 5.6h-2.9L19.8 20H13.2v2.4h-2.4V20H4.2l4.2-5.8H5.5l4.1-5.6H7z"/></svg>
+          <span>Foresta</span>
+        </a>
+        <ul class="nav-list nav-list--dreapta">
+          <li><a href="./arii.html" data-i="3">Arii protejate</a></li>
+          <li><a href="./semnale.html" data-i="4" aria-current="page">Semnale</a></li>
+          <li><a href="./statistici.html" data-i="5">Statistici</a></li>
+        </ul>
+        <span class="nav-pill" aria-hidden="true"></span>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Temă închisă" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </header>
+    <main id="continut" class="page date-page">
+      <h1>Tăieri care merită verificate</h1>
+      <p class="date-intro">Am căutat în date tăierile care ies din tipare. Un semnal nu înseamnă că cineva a încălcat legea. Înseamnă doar că ceva arată neobișnuit și că merită ca un pădurar, un jurnalist sau Garda Forestieră să se uite mai atent.</p>
+      <div class="semnale-sus" id="carduri" aria-live="polite"><p class="nota">Se numără semnalele…</p></div>
+      <section class="bloc" id="s-strict" aria-labelledby="h-strict">
+        <h2 id="h-strict">Tăieri în zone unde nu se taie nimic</h2>
+        <div class="de-ce" id="d-strict"></div>
+        <p class="pe-scurt" id="t-strict"></p>
+        <h3 class="sub-titlu">Zonele atinse, după lemnul tăiat chiar în zona strictă</h3>
+        <div id="g-strict"></div>
+        <h3 class="sub-titlu">Cele mai mari tăieri</h3>
+        <div id="l-strict"></div>
+        <p class="nota">Tabelul are toate tăierile găsite, de la cea mai mare. „Vezi pe hartă” deschide fișa tăierii, cu zonele pe care le atinge.</p>
+      </section>
+      <section class="bloc" id="s-rase" aria-labelledby="h-rase">
+        <h2 id="h-rase">Tăieri rase în zone protejate</h2>
+        <div class="de-ce" id="d-rase"></div>
+        <p class="pe-scurt" id="t-rase"></p>
+        <h3 class="sub-titlu">Unde sunt, pe județe</h3>
+        <div id="g-rase"></div>
+        <h3 class="sub-titlu">Cele mai mari tăieri</h3>
+        <div id="l-rase"></div>
+      </section>
+      <section class="bloc" id="s-panta" aria-labelledby="h-panta">
+        <h2 id="h-panta">Tăieri pe pante abrupte, în zone protejate</h2>
+        <div class="de-ce" id="d-panta"></div>
+        <p class="pe-scurt" id="t-panta"></p>
+        <h3 class="sub-titlu">Unde sunt, pe județe</h3>
+        <div id="g-panta"></div>
+        <h3 class="sub-titlu">Cele mai mari tăieri</h3>
+        <div id="l-panta"></div>
+      </section>
+      <section class="bloc" id="s-accidentale" aria-labelledby="h-accidentale">
+        <h2 id="h-accidentale">Multe „produse accidentale” în zone protejate</h2>
+        <div class="de-ce" id="d-accidentale"></div>
+        <p class="pe-scurt" id="t-accidentale"></p>
+        <h3 class="sub-titlu">Unde sunt, pe județe</h3>
+        <div id="g-accidentale"></div>
+        <h3 class="sub-titlu">Cele mai mari tăieri</h3>
+        <div id="l-accidentale"></div>
+      </section>
+      <p class="nota">Tabelele arată cele mai mari 10 tăieri din fiecare semnal. Lista completă e pe <a href="./harta.html">hartă</a>, cu filtrele potrivite.</p>
+    </main>
+    <footer class="site-footer">
+      <p>Foresta, ZebraHack 4.0, ACS UPB, 12 decembrie 2026.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200"
+     role="img" aria-labelledby="titlu descriere">
+  <title id="titlu">Planned harvests in 2026</title>
+  <desc id="descriere">Of 161,572 records, 25,573 have precise boundaries. 54 of these intersect strictly protected sites.</desc>
+  <defs>
+    <linearGradient id="fond" x2="1" y2=".4">
+      <stop stop-color="#102c27"/><stop offset="1" stop-color="#194937"/>
+    </linearGradient>
+    <path id="curba" d="M-50 150Q80 170 82 90T197 -24"/>
+    <g id="curbe" fill="none" stroke="#abd2ad" stroke-width="1.5" opacity=".16">
+      <use href="#curba" x="-60" y="-60"/><use href="#curba" x="-45" y="-45"/>
+      <use href="#curba" x="-30" y="-30"/><use href="#curba" x="-15" y="-15"/>
+      <use href="#curba"/><use href="#curba" x="15" y="15"/><use href="#curba" x="30" y="30"/>
+      <use href="#curba" x="45" y="45"/><use href="#curba" x="60" y="60"/>
+    </g>
+    <path id="sageata" d="M-17 0H17M8-9 17 0 8 9" fill="none" stroke="#86b69b" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <clipPath id="card"><rect width="960" height="200" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="960" height="200" fill="url(#fond)"/>
+    <use href="#curbe"/><use href="#curbe" transform="translate(960 200) rotate(180)"/>
+    <use href="#sageata" x="320" y="101"/><use href="#sageata" x="640" y="101"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+    <path d="M149 27H164L172 35V57H149ZM163 27V36H172M155 42H166M155 49H163" stroke="#a9deb8"/>
+    <path d="M480 58C477 54 467 45 467 38A13 13 0 1 1 493 38C493 45 483 54 480 58ZM485 38A5 5 0 1 1 475 38 5 5 0 1 1 485 38Z" stroke="#a9deb8"/>
+    <path d="M797 28Q800 23 803 28L816 51Q819 56 813 56H787Q781 56 784 51ZM800 37V44M800 49V50" stroke="#ffcd83"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g font-weight="bold" font-size="54" fill="#fffcf0">
+      <text x="160" y="120">161,572</text>
+      <text x="480" y="120">25,573</text>
+      <text x="800" y="120" fill="#ffcd83">54</text>
+    </g>
+    <g font-size="24" fill="#e1efe4">
+      <text x="160" y="163">records for 2026</text>
+      <text x="480" y="163">mapped precisely</text>
+      <text x="800" y="163">touch strict zones</text>
+    </g>
+  </g>
+</svg>

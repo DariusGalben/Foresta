@@ -1,0 +1,9 @@
+Foresta screenshots
+acasa.jpg, harta.jpg, judete.jpg, relief.jpg, sector.jpg, statistici.jpg
+https://github.com/AlexandruCujba19/foresta/tree/main/assets/readme
+
+Required Notice: Copyright (c) 2026 Cujbă Alexandru, Gugoașă Marius, Darius Andrei Galben (https://github.com/AlexandruCujba19/foresta)
+
+PolyForm Noncommercial License 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0
+https://github.com/AlexandruCujba19/foresta/blob/main/LICENSE

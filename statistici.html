@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Statistici · Foresta</title>
+    <script src="./scripts/tema.js"></script>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/home.css" />
+    <link rel="stylesheet" href="./styles/date.css" />
+    <script type="module" src="./scripts/statistici.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu">
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__text">Meniu</span>
+      </button>
+      <nav class="nav" aria-label="Navigare principală">
+        <ul class="nav-list nav-list--stanga">
+          <li><a href="./index.html" data-i="0">Despre</a></li>
+          <li><a href="./harta.html" data-i="1">Hartă</a></li>
+          <li><a href="./sector.html" data-i="2">Sector 3D</a></li>
+        </ul>
+        <a class="brand" href="./index.html" aria-label="Foresta, pagina principală">
+          <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8 17 8.6h-2.6l4.1 5.6h-2.9L19.8 20H13.2v2.4h-2.4V20H4.2l4.2-5.8H5.5l4.1-5.6H7z"/></svg>
+          <span>Foresta</span>
+        </a>
+        <ul class="nav-list nav-list--dreapta">
+          <li><a href="./arii.html" data-i="3">Arii protejate</a></li>
+          <li><a href="./semnale.html" data-i="4">Semnale</a></li>
+          <li><a href="./statistici.html" data-i="5" aria-current="page">Statistici</a></li>
+        </ul>
+        <span class="nav-pill" aria-hidden="true"></span>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Temă închisă" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </header>
+    <main id="continut" class="page date-page">
+      <h1>Tăierile din 2026, pe înțeles</h1>
+      <p class="date-intro">Toate cifrele vin din actele oficiale de tăiere pentru 2026. Le-am pus în grafice simple, ca oricine să înțeleagă ce se întâmplă cu pădurile, fără să știe nimic despre silvicultură. Treci cu mouse-ul sau apasă pe o bară ca să vezi detaliile.</p>
+      <div class="cifre" id="cifre-mari"></div>
+      <section class="bloc" aria-labelledby="h-apv">
+        <h2 id="h-apv">Ce e un act de tăiere?</h2>
+        <p class="pe-scurt"><b>Pe scurt</b>Înainte să se taie ceva, pădurarul merge în pădure și marchează fiecare copac care va fi tăiat. Foaia pe care scrie ce, cât și unde se taie se numește APV (act de punere în valoare). Fără ea, tăierea nu e legală. Pe site îi spunem simplu „act de tăiere”.</p>
+      </section>
+      <section class="bloc" aria-labelledby="h-loc">
+        <h2 id="h-loc">Știm unde se taie tot lemnul?</h2>
+        <p class="pe-scurt" id="t-loc"></p>
+        <div id="g-loc"></div>
+      </section>
+      <section class="bloc" aria-labelledby="h-protejat">
+        <h2 id="h-protejat">Cât se taie în zone protejate?</h2>
+        <p class="pe-scurt" id="t-protejat"></p>
+        <div id="g-protejat"></div>
+        <p class="nota">Socotit doar pentru lemnul pe care îl putem pune pe hartă. Detaliile, arie cu arie, sunt pe pagina <a href="./arii.html">Arii protejate</a>.</p>
+      </section>
+      <section class="bloc" aria-labelledby="h-fel">
+        <h2 id="h-fel">Ce fel de tăieri sunt?</h2>
+        <p class="pe-scurt" id="t-fel"></p>
+        <div id="g-fel"></div>
+        <p class="nota">Am lăsat deoparte felurile cu mai puțin de 1.000 m³; le găsești în tabel. Tăierile rase sunt colorate cu roșu.</p>
+      </section>
+      <section class="bloc" aria-labelledby="h-specii">
+        <h2 id="h-specii">Ce copaci se taie?</h2>
+        <p class="pe-scurt" id="t-specii"></p>
+        <div id="g-specii"></div>
+        <p class="nota" id="n-specii"></p>
+      </section>
+      <section class="bloc" aria-labelledby="h-judete">
+        <h2 id="h-judete">Unde se taie cel mai mult?</h2>
+        <p class="pe-scurt" id="t-judete"></p>
+        <div id="g-judete"></div>
+        <p class="nota" id="n-judete"></p>
+      </section>
+      <section class="bloc" aria-labelledby="h-proprietari">
+        <h2 id="h-proprietari">Ale cui sunt pădurile?</h2>
+        <p class="pe-scurt" id="t-proprietari"></p>
+        <div id="g-proprietari"></div>
+      </section>
+      <section class="bloc" aria-labelledby="h-luni">
+        <h2 id="h-luni">Când au fost semnate actele?</h2>
+        <p class="pe-scurt" id="t-luni"></p>
+        <div id="g-luni"></div>
+        <p class="nota" id="n-luni"></p>
+      </section>
+      <section class="bloc" aria-labelledby="h-dupa">
+        <h2 id="h-dupa">Ce se întâmplă cu lemnul după aceea?</h2>
+        <p class="pe-scurt"><b>Pe scurt</b>Lemnul statului se vinde la licitație, apoi pleacă cu camionul spre depozite și fabrici. Camioanele au GPS, așa că le putem urmări drumul pe <a href="./sector.html">Sector 3D</a>.</p>
+        <div class="cifre" id="cifre-dupa"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Foresta, ZebraHack 4.0, ACS UPB, 12 decembrie 2026.</p>
+    </footer>
+  </body>
+</html>

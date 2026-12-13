@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arii protejate · Foresta</title>
+    <script src="./scripts/tema.js"></script>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/home.css" />
+    <link rel="stylesheet" href="./styles/date.css" />
+    <script type="module" src="./scripts/arii.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu">
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__text">Meniu</span>
+      </button>
+      <nav class="nav" aria-label="Navigare principală">
+        <ul class="nav-list nav-list--stanga">
+          <li><a href="./index.html" data-i="0">Despre</a></li>
+          <li><a href="./harta.html" data-i="1">Hartă</a></li>
+          <li><a href="./sector.html" data-i="2">Sector 3D</a></li>
+        </ul>
+        <a class="brand" href="./index.html" aria-label="Foresta, pagina principală">
+          <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8 17 8.6h-2.6l4.1 5.6h-2.9L19.8 20H13.2v2.4h-2.4V20H4.2l4.2-5.8H5.5l4.1-5.6H7z"/></svg>
+          <span>Foresta</span>
+        </a>
+        <ul class="nav-list nav-list--dreapta">
+          <li><a href="./arii.html" data-i="3" aria-current="page">Arii protejate</a></li>
+          <li><a href="./semnale.html" data-i="4">Semnale</a></li>
+          <li><a href="./statistici.html" data-i="5">Statistici</a></li>
+        </ul>
+        <span class="nav-pill" aria-hidden="true"></span>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Temă închisă" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </header>
+    <main id="continut" class="page date-page">
+      <h1>Arii protejate</h1>
+      <p class="date-intro">Unele păduri sunt ocrotite prin lege, pentru că acolo trăiesc plante și animale rare sau pentru că sunt foarte vechi. Aici vezi cât lemn se taie în ele și unde. Treci cu mouse-ul sau apasă pe o bară ca să vezi detaliile.</p>
+      <section class="bloc" aria-labelledby="h-reguli">
+        <h2 id="h-reguli">Ce înseamnă o zonă protejată?</h2>
+        <p class="pe-scurt"><b>Pe scurt</b>Nu toate zonele protejate sunt la fel. În unele nu se taie nimic. În altele se poate tăia, dar după reguli. Bulina roșie înseamnă „aici nu se taie”, cea galbenă „se taie cu reguli”.</p>
+        <ul class="reguli" id="reguli"></ul>
+        <p class="nota">Regulile sunt rezumate pe scurt după textul provizoriu din datele concursului. Ce e permis exact scrie în planul de management al fiecărei arii.</p>
+      </section>
+      <section class="bloc" aria-labelledby="h-tipuri">
+        <h2 id="h-tipuri">Cât lemn se taie în fiecare fel de zonă?</h2>
+        <p class="pe-scurt" id="t-tipuri"></p>
+        <div id="g-tipuri"></div>
+        <p class="nota">O pădure poate fi în același timp sit Natura 2000 și parc natural, așa că cifrele nu se adună. Socotim doar lemnul din partea tăierii care intră în zonă.</p>
+      </section>
+      <section class="bloc" aria-labelledby="h-top">
+        <h2 id="h-top">În care arii se taie cel mai mult?</h2>
+        <p>Alege tipul de zonă:</p>
+        <div class="tab-list" id="tab-arii" role="group" aria-label="Tipul de zonă protejată"></div>
+        <p class="pe-scurt" id="t-top" style="margin-top: 1rem"></p>
+        <div id="g-top"></div>
+        <p class="nota">Graficul arată primele 12 arii; tabelul le are pe toate. Cu roșu sunt zonele unde regula spune că nu se taie nimic. Le găsești pe toate și pe <a href="./harta.html">hartă</a>, la „Regim strict”.</p>
+      </section>
+      <section class="bloc" aria-labelledby="h-fel">
+        <h2 id="h-fel">Se taie altfel în zonele protejate?</h2>
+        <p class="pe-scurt" id="t-fel"></p>
+        <div id="g-fel"></div>
+        <p class="nota">Procentele arată ce parte din lemn vine din fiecare fel de tăiere. Am lăsat deoparte felurile care au sub 1% în ambele grupuri.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Foresta, ZebraHack 4.0, ACS UPB, 12 decembrie 2026.</p>
+    </footer>
+  </body>
+</html>
